@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Silk.NET.Vulkan;
