@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 namespace API.Descriptors.Enums;
 
 public enum ELoadOp : byte

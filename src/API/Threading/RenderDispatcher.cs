@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using API.Commands.Components;
 using API.Contracts;
@@ -7,18 +9,18 @@ namespace API.Threading;
 
 /// <summary>
 /// Verteilt vorsortierte <see cref="StRenderCommand"/>-Streams entkoppelt und lock-free auf
-/// parallele Worker-Threads (via <see cref="IThreadDispatcher"/>) oder fällt bei kleinen Streams
-/// automatisch auf den Single-Thread-Pfad zurück.
+/// parallele Worker-Threads (via <see cref="IThreadDispatcher"/>) oder fÃ¤llt bei kleinen Streams
+/// automatisch auf den Single-Thread-Pfad zurÃ¼ck.
 /// </summary>
 public static class RenderDispatcher
 {
     /// <summary>
-    /// Zerlegt <paramref name="commands"/> an sicheren Draw-Call-Grenzen in Slices und lässt
+    /// Zerlegt <paramref name="commands"/> an sicheren Draw-Call-Grenzen in Slices und lÃ¤sst
     /// jeden aktiven Worker parallel in seinen eigenen Command-Buffer aufzeichnen.
     /// </summary>
     /// <param name="device">Das aktive Render-Device, das die Command-Slices entgegennimmt.</param>
     /// <param name="commands">Der vorsortierte Command-Stream des aktuellen Render-Passes.</param>
-    /// <param name="threadDispatcher">Optionaler externer Thread-Pool (bei <c>null</c> oder &lt; 64 Commands läuft alles single-threaded).</param>
+    /// <param name="threadDispatcher">Optionaler externer Thread-Pool (bei <c>null</c> oder &lt; 64 Commands lÃ¤uft alles single-threaded).</param>
     public static void DispatchCommands(
         IRenderDevice device,
         Span<StRenderCommand> commands,
@@ -40,8 +42,8 @@ public static class RenderDispatcher
         Span<(int Start, int Length)> slices = stackalloc (int, int)[maxSlices];
         int activeSlices = Rendering.RenderCommandSlicer.ComputeWorkerSlices(commands, maxSlices, slices);
 
-        // 3. Da ref-structs (Span) in C# nicht direkt in Lambdas gecaptured werden dürfen,
-        //    pinnen wir beide Spans für die Dauer des synchronen DispatchWorkers-Aufrufs.
+        // 3. Da ref-structs (Span) in C# nicht direkt in Lambdas gecaptured werden dÃ¼rfen,
+        //    pinnen wir beide Spans fÃ¼r die Dauer des synchronen DispatchWorkers-Aufrufs.
         unsafe
         {
             fixed (StRenderCommand* pCommands = commands)

@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
@@ -9,7 +11,7 @@ namespace Pipline.Optimizer;
 
 /// <summary>
 /// Sortiert und komprimiert <see cref="StRenderCommand"/>-Streams in O(n) ohne jegliche GC-Allokationen:
-/// 1. Stabiler 8-Pass LSD Radix Sort über den 64-Bit <see cref="StRenderCommand.SortKey"/> (via unmanaged Scratch-Buffer).
+/// 1. Stabiler 8-Pass LSD Radix Sort Ã¼ber den 64-Bit <see cref="StRenderCommand.SortKey"/> (via unmanaged Scratch-Buffer).
 /// 2. In-Place Redundant-State-Elimination (entfernt doppelte Pipeline-, Buffer- und Textur-Bindings).
 /// </summary>
 public sealed unsafe class FrameOptimizer : IDisposable
@@ -18,11 +20,11 @@ public sealed unsafe class FrameOptimizer : IDisposable
     private int _scratchCapacity;
 
     /// <summary>
-    /// Sortiert <paramref name="commands"/> nach State und entfernt anschließend alle redundanten
+    /// Sortiert <paramref name="commands"/> nach State und entfernt anschlieÃŸend alle redundanten
     /// State-Changes in-place.
     /// </summary>
     /// <param name="commands">Der rohe Command-Stream des aktuellen Render-Passes.</param>
-    /// <returns>Die neue, komprimierte Anzahl gültiger Commands im vorderen Teil von <paramref name="commands"/>.</returns>
+    /// <returns>Die neue, komprimierte Anzahl gÃ¼ltiger Commands im vorderen Teil von <paramref name="commands"/>.</returns>
     public int Optimize(Span<StRenderCommand> commands)
     {
         SortByState(commands);
@@ -30,7 +32,7 @@ public sealed unsafe class FrameOptimizer : IDisposable
         const int MaxTrackedSlots = 8;
         RStPipelineHandle activePipeline = default;
 
-        // Stack-Allokation (0 Bytes Heap-Overhead) für das Tracking der aktuell gebundenen Slots
+        // Stack-Allokation (0 Bytes Heap-Overhead) fÃ¼r das Tracking der aktuell gebundenen Slots
         Span<RStBufferHandle> activeCBuffers = stackalloc RStBufferHandle[MaxTrackedSlots];
         Span<RStBufferHandle> activeSBuffers = stackalloc RStBufferHandle[MaxTrackedSlots];
         Span<RStTextureHandle> activeTextures = stackalloc RStTextureHandle[MaxTrackedSlots];
@@ -83,7 +85,7 @@ public sealed unsafe class FrameOptimizer : IDisposable
             commands[writeIdx++] = cmd;
         }
 
-        return writeIdx; // Reduziert z. B. 5 identische Draw-Blöcke (25 Commands) auf 13 Commands
+        return writeIdx; // Reduziert z. B. 5 identische Draw-BlÃ¶cke (25 Commands) auf 13 Commands
     }
 
     /// <summary>
@@ -111,7 +113,7 @@ public sealed unsafe class FrameOptimizer : IDisposable
                 int shift = pass * 8;
                 Unsafe.InitBlock(counts, 0, 256 * sizeof(int));
 
-                // 1. Histogramm zählen
+                // 1. Histogramm zÃ¤hlen
                 for (int i = 0; i < count; i++)
                 {
                     byte bucket = (byte)((src[i].SortKey >> shift) & 0xFF);
@@ -138,7 +140,7 @@ public sealed unsafe class FrameOptimizer : IDisposable
                 src = dst;
                 dst = tmp;
             }
-            // Nach 8 (geraden) Durchläufen liegt das Ergebnis automatisch wieder direkt in pCommands!
+            // Nach 8 (geraden) DurchlÃ¤ufen liegt das Ergebnis automatisch wieder direkt in pCommands!
         }
     }
 

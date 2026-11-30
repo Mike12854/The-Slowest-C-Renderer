@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Runtime.InteropServices;
 using API.Enums;
@@ -31,7 +33,7 @@ internal sealed unsafe class CrossPlatformShaderCompiler : IDisposable
     /// <param name="stage">Ziel-Shader-Stage (z. B. <see cref="ShaderKind.VertexShader"/> oder <see cref="ShaderKind.FragmentShader"/>).</param>
     /// <param name="entryPoint">Name der Einstiegsfunktion im Shader (z. B. <c>"VSMain"</c>, <c>"PSMain"</c> oder <c>"main"</c>).</param>
     /// <param name="language">Quellsprache (<see cref="EShaderLanguage.HLSL"/> oder <see cref="EShaderLanguage.GLSL"/>).</param>
-    /// <param name="debugName">Bezeichner für präzise Fehlermeldungen bei Syntax-/Kompilierungsfehlern.</param>
+    /// <param name="debugName">Bezeichner fÃ¼r prÃ¤zise Fehlermeldungen bei Syntax-/Kompilierungsfehlern.</param>
     /// <returns>Der fertige SPIR-V-Bytecode als <see cref="byte"/>-Array.</returns>
     /// <exception cref="InvalidOperationException">Wird geworfen, wenn <c>libshaderc</c> einen Kompilierungsfehler meldet.</exception>
     public byte[] CompileStage(

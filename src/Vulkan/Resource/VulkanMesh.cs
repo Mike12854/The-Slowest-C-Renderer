@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using API.Descriptors.Components;
 using API.Enums;
 using Silk.NET.Vulkan;
@@ -6,8 +8,8 @@ using Vulkan.Core;
 namespace Vulkan.Resource;
 
 /// <summary>
-/// Bündelt einen statischen Vertex- und optionalen Index-<see cref="VulkanBuffer"/> im schnellen
-/// <c>DEVICE_LOCAL</c>-VRAM (<c>IsDynamic = false</c>) für das Rendering über <c>ERenderCommandType.DrawMesh</c>.
+/// BÃ¼ndelt einen statischen Vertex- und optionalen Index-<see cref="VulkanBuffer"/> im schnellen
+/// <c>DEVICE_LOCAL</c>-VRAM (<c>IsDynamic = false</c>) fÃ¼r das Rendering Ã¼ber <c>ERenderCommandType.DrawMesh</c>.
 /// </summary>
 internal sealed class VulkanMesh : IDisposable
 {
@@ -26,7 +28,7 @@ internal sealed class VulkanMesh : IDisposable
     private uint VertexStride;
     private EIndexFormat _indexFormat;
 
-    /// <summary>Gibt das API-übergreifende Index-Format (<see cref="EIndexFormat.UInt16"/> oder <see cref="EIndexFormat.UInt32"/>) zurück.</summary>
+    /// <summary>Gibt das API-Ã¼bergreifende Index-Format (<see cref="EIndexFormat.UInt16"/> oder <see cref="EIndexFormat.UInt32"/>) zurÃ¼ck.</summary>
     public EIndexFormat GetIndexFormat() => _indexFormat;
 
     public VulkanMesh(VulkanContext context)
@@ -36,7 +38,7 @@ internal sealed class VulkanMesh : IDisposable
     }
 
     /// <summary>
-    /// Lädt Vertex- und optionale Index-Daten per Staging-Transfer in den <c>DEVICE_LOCAL</c>-VRAM der GPU.
+    /// LÃ¤dt Vertex- und optionale Index-Daten per Staging-Transfer in den <c>DEVICE_LOCAL</c>-VRAM der GPU.
     /// </summary>
     public void Initialize(
         ReadOnlySpan<byte> vertexData, uint vertexStride,

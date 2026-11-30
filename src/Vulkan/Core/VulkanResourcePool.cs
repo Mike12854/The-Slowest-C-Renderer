@@ -1,13 +1,15 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Generic;
 
 namespace Vulkan.Core;
 
 /// <summary>
-/// Generischer, generationenbasierter Resource-Pool für GPU-Objekte (Buffer, Texturen, Shader, Pipelines, Meshes).
-/// Verwendet eine Free-List für O(1)-Slot-Wiederverwendung und erhöht bei jeder Freigabe den Generationszähler,
-/// um Use-After-Free-Zugriffe zuverlässig zu erkennen.
-/// Index <c>0</c> bleibt permanent reserviert, damit <c>default(Handle)</c> immer ungültig ist.
+/// Generischer, generationenbasierter Resource-Pool fÃ¼r GPU-Objekte (Buffer, Texturen, Shader, Pipelines, Meshes).
+/// Verwendet eine Free-List fÃ¼r O(1)-Slot-Wiederverwendung und erhÃ¶ht bei jeder Freigabe den GenerationszÃ¤hler,
+/// um Use-After-Free-Zugriffe zuverlÃ¤ssig zu erkennen.
+/// Index <c>0</c> bleibt permanent reserviert, damit <c>default(Handle)</c> immer ungÃ¼ltig ist.
 /// </summary>
 internal sealed class VulkanResourcePool<T> where T : class, IDisposable
 {
@@ -16,7 +18,7 @@ internal sealed class VulkanResourcePool<T> where T : class, IDisposable
     private readonly Stack<int> _freeIndices = new();
 
     /// <summary>
-    /// Fügt eine neue Ressource in den Pool ein (bevorzugt aus der Free-List) und gibt das zugehörige <c>(Index, Generation)</c>-Paar zurück.
+    /// FÃ¼gt eine neue Ressource in den Pool ein (bevorzugt aus der Free-List) und gibt das zugehÃ¶rige <c>(Index, Generation)</c>-Paar zurÃ¼ck.
     /// </summary>
     public (int Index, int Generation) Add(T resource)
     {
@@ -33,9 +35,9 @@ internal sealed class VulkanResourcePool<T> where T : class, IDisposable
     }
 
     /// <summary>
-    /// Löst die Ressource aus dem Pool, macht den Handle durch Erhöhen der Generation sofort ungültig
-    /// und gibt den Slot frei – ohne <see cref="IDisposable.Dispose"/> sofort aufzurufen
-    /// (ideal für frame-sichere Deferred-Destruction-Queues).
+    /// LÃ¶st die Ressource aus dem Pool, macht den Handle durch ErhÃ¶hen der Generation sofort ungÃ¼ltig
+    /// und gibt den Slot frei â€“ ohne <see cref="IDisposable.Dispose"/> sofort aufzurufen
+    /// (ideal fÃ¼r frame-sichere Deferred-Destruction-Queues).
     /// </summary>
     public T? Detach(int index, uint generation)
     {
@@ -44,24 +46,24 @@ internal sealed class VulkanResourcePool<T> where T : class, IDisposable
 
         var item = _items[index];
         _items[index] = null;
-        _generations[index]++; // Handle sofort ungültig machen!
+        _generations[index]++; // Handle sofort ungÃ¼ltig machen!
         _freeIndices.Push(index);
         return item;
     }
 
     /// <summary>
-    /// Löst ein <c>(Index, Generation)</c>-Handle in O(1) auf und wirft bei veraltetem oder ungültigem Handle eine Exception.
+    /// LÃ¶st ein <c>(Index, Generation)</c>-Handle in O(1) auf und wirft bei veraltetem oder ungÃ¼ltigem Handle eine Exception.
     /// </summary>
     public T Get(int index, int generation)
     {
         if ((uint)index >= (uint)_items.Count || _generations[index] != generation || _items[index] is not { } item)
-            throw new ArgumentException($"Ungültiges oder bereits zerstörtes Handle (Index: {index}, Gen: {generation}).");
+            throw new ArgumentException($"UngÃ¼ltiges oder bereits zerstÃ¶rtes Handle (Index: {index}, Gen: {generation}).");
 
         return item;
     }
 
     /// <summary>
-    /// Zerstört die Ressource sofort, erhöht den Generationszähler und gibt den Slot für neue Allokationen frei.
+    /// ZerstÃ¶rt die Ressource sofort, erhÃ¶ht den GenerationszÃ¤hler und gibt den Slot fÃ¼r neue Allokationen frei.
     /// </summary>
     public void Remove(int index, int generation)
     {

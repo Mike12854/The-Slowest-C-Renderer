@@ -1,8 +1,10 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 namespace API.Commands.Enums;
 
 /// <summary>
-/// Legt fest, wie UV-Koordinaten außerhalb des Bereichs [0.0, 1.0] behandelt werden.
-/// Verwendet DirectX-Bezeichnungen; die Kommentare zeigen die Vulkan/OpenGL-Äquivalente.
+/// Legt fest, wie UV-Koordinaten auÃŸerhalb des Bereichs [0.0, 1.0] behandelt werden.
+/// Verwendet DirectX-Bezeichnungen; die Kommentare zeigen die Vulkan/OpenGL-Ã„quivalente.
 /// </summary>
 public enum ETextureAddressMode : byte
 {

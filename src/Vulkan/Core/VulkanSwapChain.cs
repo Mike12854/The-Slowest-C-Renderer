@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using API.Descriptors.Components;
 using API.Descriptors.Enums;
@@ -24,13 +26,13 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     /// <summary>Pixelformat der SwapChain-Backbuffer (aktuell <see cref="Format.B8G8R8A8Srgb"/>).</summary>
     public Format Format { get; private set; }
 
-    /// <summary>Aktuelle Auflösung der SwapChain in Pixeln.</summary>
+    /// <summary>Aktuelle AuflÃ¶sung der SwapChain in Pixeln.</summary>
     public Extent2D Extent { get; private set; }
 
     /// <summary>Array aller von der SwapChain bereitgestellten Backbuffer-Images.</summary>
     public Image[] Images { get; private set; } = Array.Empty<Image>();
 
-    /// <summary>Zugehörige ImageViews für alle Backbuffer-Images.</summary>
+    /// <summary>ZugehÃ¶rige ImageViews fÃ¼r alle Backbuffer-Images.</summary>
     public ImageView[] ImageViews { get; private set; } = Array.Empty<ImageView>();
 
     private Silk.NET.Vulkan.Semaphore[] _imageAvailableSemaphores = Array.Empty<Silk.NET.Vulkan.Semaphore>();
@@ -48,10 +50,10 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     /// <summary>Standard-Depth-Buffer-Image der SwapChain.</summary>
     public Image DepthImage { get; private set; }
 
-    /// <summary>Zugehöriger <c>DEVICE_LOCAL</c>-VRAM-Speicher für den SwapChain-Depth-Buffer.</summary>
+    /// <summary>ZugehÃ¶riger <c>DEVICE_LOCAL</c>-VRAM-Speicher fÃ¼r den SwapChain-Depth-Buffer.</summary>
     public DeviceMemory DepthImageMemory { get; private set; }
 
-    /// <summary>ImageView für den SwapChain-Depth-Buffer.</summary>
+    /// <summary>ImageView fÃ¼r den SwapChain-Depth-Buffer.</summary>
     public ImageView DepthImageView { get; private set; }
 
     /// <summary>Pixelformat des SwapChain-Depth-Buffers (<see cref="Format.D32Sfloat"/>).</summary>
@@ -123,7 +125,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
             }
 
             default:
-                throw new NotSupportedException($"Plattform {window.Kind} wird aktuell nicht unterstützt.");
+                throw new NotSupportedException($"Plattform {window.Kind} wird aktuell nicht unterstÃ¼tzt.");
         }
     }
 
@@ -180,7 +182,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
 
     /// <summary>
     /// Erstellt die native Fenster-Surface, die SwapChain inkl. Backbuffer-Views und Depth-Buffer
-    /// sowie alle benötigten Synchronisationsobjekte für <paramref name="framesInFlight"/> parallele Frames.
+    /// sowie alle benÃ¶tigten Synchronisationsobjekte fÃ¼r <paramref name="framesInFlight"/> parallele Frames.
     /// </summary>
     public void Initialize(in RStSwapChainDesc desc, int framesInFlight)
     {
@@ -283,7 +285,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     }
 
     /// 
-    /// Wartet auf den Fence des aktuellen Frame-Slots und fordert das nächste freie Backbuffer-Image von der SwapChain an.
+    /// Wartet auf den Fence des aktuellen Frame-Slots und fordert das nÃ¤chste freie Backbuffer-Image von der SwapChain an.
     /// 
     public void BeginFrame()
     {
@@ -293,7 +295,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
 // 1. Auf GPU warten, bis dieser Frame-In-Flight-Slot wieder frei ist
         vk.WaitForFences(device, 1, &fence, true, ulong.MaxValue);
         vk.ResetFences(device, 1, &fence);
-// 2. Nächstes Backbuffer-Image von der SwapChain holen
+// 2. NÃ¤chstes Backbuffer-Image von der SwapChain holen
         uint imageIndex = 0;
         _context.KhrSwapchain!.AcquireNextImage(
             device,
@@ -306,7 +308,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     }
 
     /// 
-    /// Überführt das aktuelle Backbuffer-Image via Vulkan 1.3 PipelineBarrier2 in das Layout .
+    /// ÃœberfÃ¼hrt das aktuelle Backbuffer-Image via Vulkan 1.3 PipelineBarrier2 in das Layout .
     /// 
     public void TransitionBackbufferToRender(CommandBuffer cmd)
     {
@@ -332,7 +334,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     }
 
     /// 
-    /// Überführt das aktuelle Backbuffer-Image nach dem Rendering in das Präsentations-Layout .
+    /// ÃœberfÃ¼hrt das aktuelle Backbuffer-Image nach dem Rendering in das PrÃ¤sentations-Layout .
     /// 
     public void TransitionBackbufferToPresent(CommandBuffer cmd)
     {
@@ -358,7 +360,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     }
 
     /// 
-    /// Überführt den SwapChain-Depth-Buffer in das Layout .
+    /// ÃœberfÃ¼hrt den SwapChain-Depth-Buffer in das Layout .
     /// 
     public void TransitionDepthToAttachment(CommandBuffer cmd)
     {
@@ -387,7 +389,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
 
     /// 
     /// Schickt alle aufgezeichneten CommandBuffer an die ,
-    /// präsentiert das fertige Bild auf dem Bildschirm und schaltet  weiter.
+    /// prÃ¤sentiert das fertige Bild auf dem Bildschirm und schaltet  weiter.
     /// 
     public void SubmitAndPresent(ReadOnlySpan<CommandBuffer> activeWorkerBuffers)
     {
@@ -427,7 +429,7 @@ internal sealed unsafe class VulkanSwapChain : IDisposable
     }
 
     /// 
-    /// Baut SwapChain, ImageViews und Depth-Buffer nach einem Fenster-Resize mit neuer Auflösung und VSync-Einstellung neu auf.
+    /// Baut SwapChain, ImageViews und Depth-Buffer nach einem Fenster-Resize mit neuer AuflÃ¶sung und VSync-Einstellung neu auf.
     /// 
     public void Resize(int width, int height, bool vsync)
     {

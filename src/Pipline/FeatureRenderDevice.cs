@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Generic;
 using API.Commands.Components;
@@ -11,7 +13,7 @@ namespace Pipline;
 
 /// <summary>
 /// Decorator um ein beliebiges <see cref="IRenderDevice"/> (Vulkan, OpenGL, DirectX), der modulare
-/// <see cref="IRenderFeature"/>-Pässe (z. B. Shadows, FXAA) verwaltet und ausführt,
+/// <see cref="IRenderFeature"/>-PÃ¤sse (z. B. Shadows, FXAA) verwaltet und ausfÃ¼hrt,
 /// ohne dass der Core der Grafik-Backends angepasst werden muss.
 /// </summary>
 /// <param name="inner">Das zugrunde liegende Low-Level-RenderDevice.</param>
@@ -20,8 +22,8 @@ public sealed class FeatureRenderDevice(IRenderDevice inner) : IRenderDevice
     private readonly List<IRenderFeature> _features = new();
 
     /// <summary>
-    /// Initialisiert das <paramref name="feature"/> einmalig auf dem inneren Device und hängt es
-    /// ans Ende der Ausführungs-Pipeline an.
+    /// Initialisiert das <paramref name="feature"/> einmalig auf dem inneren Device und hÃ¤ngt es
+    /// ans Ende der AusfÃ¼hrungs-Pipeline an.
     /// </summary>
     public void AddFeature(IRenderFeature feature)
     {
@@ -30,8 +32,8 @@ public sealed class FeatureRenderDevice(IRenderDevice inner) : IRenderDevice
     }
 
     /// <summary>
-    /// Führt alle registrierten Features in Registrierungsreihenfolge allokationsfrei (<c>for</c>-Loop)
-    /// für den aktuellen Frame aus.
+    /// FÃ¼hrt alle registrierten Features in Registrierungsreihenfolge allokationsfrei (<c>for</c>-Loop)
+    /// fÃ¼r den aktuellen Frame aus.
     /// </summary>
     public void ExecuteFeatures(in RStFrameContext context)
     {
@@ -110,7 +112,7 @@ public sealed class FeatureRenderDevice(IRenderDevice inner) : IRenderDevice
 
     /// <summary>
     /// Wartet auf das Ende aller laufenden GPU-Befehle, gibt alle Features in umgekehrter Reihenfolge
-    /// frei und zerstört anschließend das zugrunde liegende <see cref="IRenderDevice"/>.
+    /// frei und zerstÃ¶rt anschlieÃŸend das zugrunde liegende <see cref="IRenderDevice"/>.
     /// </summary>
     public void Dispose()
     {

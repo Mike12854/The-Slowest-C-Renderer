@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System.Numerics;
 using System.Runtime.InteropServices;
 using API.Commands.Components;
@@ -11,9 +13,9 @@ using API.Interfaces;
 namespace Pipline.Features;
 
 /// <summary>
-/// Post-Processing-Feature für Fast Approximate Anti-Aliasing (FXAA 3.11-Stil).
+/// Post-Processing-Feature fÃ¼r Fast Approximate Anti-Aliasing (FXAA 3.11-Stil).
 /// Verwaltet die Offscreen-RenderTargets (<see cref="SceneColorTarget"/> &amp; <see cref="SceneDepthTarget"/>),
-/// in die die Hauptszene zeichnet, und glättet Kanten anschließend per vertexlosem
+/// in die die Hauptszene zeichnet, und glÃ¤ttet Kanten anschlieÃŸend per vertexlosem
 /// Fullscreen-Triangle (<c>SV_VertexID</c>, 3 Vertices) direkt in den SwapChain-Backbuffer.
 /// </summary>
 public class FxaaFeature : IRenderFeature
@@ -30,7 +32,7 @@ public class FxaaFeature : IRenderFeature
     /// <summary>Offscreen-Color-Target (<see cref="ETextureFormat.BGRA8_UNorm_SRgb"/>), in das der Haupt-Render-Pass zeichnen muss.</summary>
     public RStTextureHandle SceneColorTarget => _sceneColorTarget;
 
-    /// <summary>Zugehöriger Offscreen-Depth-Buffer (<see cref="ETextureFormat.D32_Float"/>) für den Haupt-Render-Pass.</summary>
+    /// <summary>ZugehÃ¶riger Offscreen-Depth-Buffer (<see cref="ETextureFormat.D32_Float"/>) fÃ¼r den Haupt-Render-Pass.</summary>
     public RStTextureHandle SceneDepthTarget => _sceneDepthTarget;
 
     private IRenderDevice? _renderDevice;
@@ -103,7 +105,7 @@ public class FxaaFeature : IRenderFeature
                                                       float lumaMax = max(lumaM, max(max(lumaNW, lumaNE), max(lumaSW, lumaSE)));
                                                       float lumaRange = lumaMax - lumaMin;
 
-                                                      // Kein Kontrast-Unterschied -> Pixel unverändert lassen (erhält volle Schärfe!)
+                                                      // Kein Kontrast-Unterschied -> Pixel unverÃ¤ndert lassen (erhÃ¤lt volle SchÃ¤rfe!)
                                                       if (lumaRange < max(0.0312f, lumaMax * 0.125f))
                                                           return float4(rgbM, 1.0f);
 
@@ -163,8 +165,8 @@ public class FxaaFeature : IRenderFeature
     }
 
     /// <summary>
-    /// Stellt sicher, dass die Offscreen-Targets exakt der aktuellen Viewport-Größe (<paramref name="width"/> × <paramref name="height"/>) entsprechen.
-    /// Bei Größenänderung werden alte Texturen sicher über die Deferred-Destruction-Queue freigegeben.
+    /// Stellt sicher, dass die Offscreen-Targets exakt der aktuellen Viewport-GrÃ¶ÃŸe (<paramref name="width"/> Ã— <paramref name="height"/>) entsprechen.
+    /// Bei GrÃ¶ÃŸenÃ¤nderung werden alte Texturen sicher Ã¼ber die Deferred-Destruction-Queue freigegeben.
     /// </summary>
     public void EnsureTargets(IRenderDevice device, uint width, uint height)
     {
@@ -221,7 +223,7 @@ public class FxaaFeature : IRenderFeature
     /// 
     public void Dispose()
     {
-// Hinweis: Falls Dispose vom FeatureRenderDevice aufgerufen wird, hat das Device bereits WaitIdle() ausgeführt
+// Hinweis: Falls Dispose vom FeatureRenderDevice aufgerufen wird, hat das Device bereits WaitIdle() ausgefÃ¼hrt
         if (_renderDevice == null) return;
         if (_sceneColorTarget.IsValid) _renderDevice.DestroyTexture(_sceneColorTarget);
         if (_sceneDepthTarget.IsValid) _renderDevice.DestroyTexture(_sceneDepthTarget);

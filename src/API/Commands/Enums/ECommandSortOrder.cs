@@ -1,7 +1,9 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 namespace API.Commands.Enums;
 
 /// <summary>
-/// Bestimmt die Ausführungsreihenfolge innerhalb desselben SortKey-Buckets (teuer -> billig -> Draw).
+/// Bestimmt die AusfÃ¼hrungsreihenfolge innerhalb desselben SortKey-Buckets (teuer -> billig -> Draw).
 /// </summary>
 public enum ECommandSortOrder : byte
 {

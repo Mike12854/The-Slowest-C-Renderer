@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
@@ -22,29 +24,29 @@ public sealed unsafe class VulkanContext : IDisposable
     /// <summary>Native Vulkan-Instanz.</summary>
     public Instance Instance { get; private set; }
 
-    /// <summary>Ausgewählte physische Grafikkarte (bevorzugt <see cref="PhysicalDeviceType.DiscreteGpu"/>).</summary>
+    /// <summary>AusgewÃ¤hlte physische Grafikkarte (bevorzugt <see cref="PhysicalDeviceType.DiscreteGpu"/>).</summary>
     public PhysicalDevice PhysicalDevice { get; private set; }
 
     /// <summary>Logisches Vulkan-1.3-Device mit aktivem <c>DynamicRendering</c>, <c>Synchronization2</c> und <c>SamplerAnisotropy</c>.</summary>
     public Device Device { get; private set; }
 
-    /// <summary>Primäre Graphics-Queue für Command-Buffer-Submissions und SwapChain-Present.</summary>
+    /// <summary>PrimÃ¤re Graphics-Queue fÃ¼r Command-Buffer-Submissions und SwapChain-Present.</summary>
     public Queue GraphicsQueue { get; private set; }
 
-    /// <summary>Index der ausgewählten Graphics-Queue-Family.</summary>
+    /// <summary>Index der ausgewÃ¤hlten Graphics-Queue-Family.</summary>
     public uint GraphicsQueueFamilyIndex { get; private set; }
 
-    /// <summary>Geladene <c>VK_KHR_surface</c>-Extension für plattformübergreifende Fenster-Surfaces.</summary>
+    /// <summary>Geladene <c>VK_KHR_surface</c>-Extension fÃ¼r plattformÃ¼bergreifende Fenster-Surfaces.</summary>
     public KhrSurface? KhrSurface { get; private set; }
 
-    /// <summary>Geladene <c>VK_KHR_swapchain</c>-Extension für Backbuffer-Präsentation.</summary>
+    /// <summary>Geladene <c>VK_KHR_swapchain</c>-Extension fÃ¼r Backbuffer-PrÃ¤sentation.</summary>
     public KhrSwapchain? KhrSwapchain { get; private set; }
 
     private ExtDebugUtils? _debugUtils;
     private DebugUtilsMessengerEXT _debugMessenger;
 
     /// <summary>
-    /// Initialisiert Vulkan 1.3, erstellt Instanz und Validation-Layer, wählt die beste verfügbare GPU
+    /// Initialisiert Vulkan 1.3, erstellt Instanz und Validation-Layer, wÃ¤hlt die beste verfÃ¼gbare GPU
     /// und richtet das logische Device inklusive Graphics-Queue ein.
     /// </summary>
     public void Initialize(string appName, bool enableValidation, ReadOnlySpan<nint> requiredInstanceExtensions)
@@ -64,7 +66,7 @@ public sealed unsafe class VulkanContext : IDisposable
         }
         else
         {
-            // Automatische Plattform-Erkennung für Surface-Extensions
+            // Automatische Plattform-Erkennung fÃ¼r Surface-Extensions
             extensionList.Add((nint)SilkMarshal.StringToPtr(KhrSurface.ExtensionName));
             if (OperatingSystem.IsWindows())
                 extensionList.Add((nint)SilkMarshal.StringToPtr("VK_KHR_win32_surface"));
@@ -78,7 +80,7 @@ public sealed unsafe class VulkanContext : IDisposable
 
     /// <summary>
     /// Sucht einen passenden GPU-Speichertyp-Index anhand der vom Treiber geforderten <paramref name="typeFilter"/>-Bitmaske
-    /// und den gewünschten <paramref name="properties"/> (z. B. <c>DeviceLocalBit</c> oder <c>HostVisibleBit</c>).
+    /// und den gewÃ¼nschten <paramref name="properties"/> (z. B. <c>DeviceLocalBit</c> oder <c>HostVisibleBit</c>).
     /// </summary>
     public uint FindMemoryType(uint typeFilter, MemoryPropertyFlags properties)
     {
@@ -198,7 +200,7 @@ public sealed unsafe class VulkanContext : IDisposable
     {
         var devices = Api.GetPhysicalDevices(Instance);
         if (devices.Count == 0)
-            throw new InvalidOperationException("Keine Vulkan-fähige GPU gefunden.");
+            throw new InvalidOperationException("Keine Vulkan-fÃ¤hige GPU gefunden.");
 
         PhysicalDevice bestDevice = default;
         uint bestQueueFamily = uint.MaxValue;
@@ -279,7 +281,7 @@ public sealed unsafe class VulkanContext : IDisposable
             KhrSwapchain = khrSwapchain;
     }
     /// 
-    /// Wartet auf den Abschluss aller GPU-Operationen und zerstört Device, Debug-Messenger sowie Instanz in sauberer Reihenfolge.
+    /// Wartet auf den Abschluss aller GPU-Operationen und zerstÃ¶rt Device, Debug-Messenger sowie Instanz in sauberer Reihenfolge.
     /// 
     public void Dispose()
     {

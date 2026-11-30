@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Numerics;
 using API.Commands.Components;
@@ -24,19 +26,19 @@ public ref struct RStFrameContext
     public Vector3 CameraPosition;
     public RStDirectionalLight MainLight;
 
-    // Input für den Shadow-Pass (damit das Feature weiß, welche Geometrie Schatten wirft)
+    // Input fÃ¼r den Shadow-Pass (damit das Feature weiÃŸ, welche Geometrie Schatten wirft)
     public RStMeshHandle ShadowCasterMesh;
     public RStBufferHandle ShadowInstanceBuffer;
     public uint ShadowInstanceCount;
     
-    // Output vom Shadow-Pass -> Input für den Haupt-Shader
+    // Output vom Shadow-Pass -> Input fÃ¼r den Haupt-Shader
     public Matrix4x4 LightViewProj;
     public RStTextureHandle ShadowMapTexture;
     
-    // Output vom Haupt-Pass -> Input für PostFX (FXAA)
+    // Output vom Haupt-Pass -> Input fÃ¼r PostFX (FXAA)
     public RStTextureHandle SceneColorTexture;
     
-    // Zero-Copy-View auf die aktuellen Scene-Draw-Commands (z. B. für Shadow-Map-Re-Rendering)
+    // Zero-Copy-View auf die aktuellen Scene-Draw-Commands (z. B. fÃ¼r Shadow-Map-Re-Rendering)
     public ReadOnlySpan<StRenderCommand> SceneDrawCommands;
     
     

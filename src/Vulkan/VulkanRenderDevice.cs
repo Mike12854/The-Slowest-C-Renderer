@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Generic;
 using API.Commands.Components;
@@ -17,7 +19,7 @@ namespace Vulkan;
 /// <summary>
 /// Haupt-Implementierung von <see cref="IRenderDevice"/> auf Basis von Vulkan 1.3
 /// (<c>DynamicRendering</c>, <c>Synchronization2</c>, HLSL->SPIR-V via <c>libshaderc</c>).
-/// Unterstützt lock-freies Multithreaded-Command-Recording über <see cref="WorkerCommandPool"/>,
+/// UnterstÃ¼tzt lock-freies Multithreaded-Command-Recording Ã¼ber <see cref="WorkerCommandPool"/>,
 /// generationenbasierte Resource-Pools sowie frame-sichere Deferred-Destruction-Queues.
 /// </summary>
 public sealed unsafe class VulkanRenderDevice : IRenderDevice
@@ -58,7 +60,7 @@ public sealed unsafe class VulkanRenderDevice : IRenderDevice
     /// <inheritdoc />
     public uint CurrentFrameIndex => (uint)(_swapChain?.CurrentFrameIndex ?? 0);
 
-    // Pro Frame-in-Flight eine Deletion-Queue, damit Ressourcen erst nach Ablauf ihres Frame-Fences zerstört werden
+    // Pro Frame-in-Flight eine Deletion-Queue, damit Ressourcen erst nach Ablauf ihres Frame-Fences zerstÃ¶rt werden
     private List<Action>[] _deletionQueues = [];
 
     /// <summary>
@@ -95,7 +97,7 @@ public sealed unsafe class VulkanRenderDevice : IRenderDevice
         _swapChain.Initialize(swapChainDesc, (int)MaxFramesInFlight);
     }
 
-    /// <summary>Legt die Anzahl der aktiven Worker-Threads für das parallele Command-Recording fest.</summary>
+    /// <summary>Legt die Anzahl der aktiven Worker-Threads fÃ¼r das parallele Command-Recording fest.</summary>
     public void SetActiveWorkerThreads(int workerCount) => _workerPool?.SetActiveWorkers(workerCount);
 
     // --- Ressourcen (Direkter VRAM-Upload) ---
@@ -243,11 +245,11 @@ public sealed unsafe class VulkanRenderDevice : IRenderDevice
         if (_swapChain == null || _workerPool == null)
             return false;
 
-        // Wartet intern auf den In-Flight-Fence für diesen Frame-Slot
+        // Wartet intern auf den In-Flight-Fence fÃ¼r diesen Frame-Slot
         _swapChain.BeginFrame();
 
         // Jetzt ist garantiert, dass die GPU diesen Frame-Slot fertig abgearbeitet hat:
-        // verzögerte Ressourcen-Freigaben sicher abarbeiten
+        // verzÃ¶gerte Ressourcen-Freigaben sicher abarbeiten
         var queue = _deletionQueues[CurrentFrameIndex];
         for (int i = 0; i < queue.Count; i++)
         {
@@ -324,7 +326,7 @@ public sealed unsafe class VulkanRenderDevice : IRenderDevice
                 : (_activeOffscreenColor?.Extent ?? _activeOffscreenDepth!.Extent);
         }
 
-// Secondary CommandBuffers aller aktiven Worker für diesen Pass vorbereiten
+// Secondary CommandBuffers aller aktiven Worker fÃ¼r diesen Pass vorbereiten
         _workerPool.PrepareSecondaryBuffersForPass(
             _swapChain.CurrentFrameIndex,
             _activeColorFormat,
@@ -399,8 +401,8 @@ public sealed unsafe class VulkanRenderDevice : IRenderDevice
         }
 
         _context.Api.CmdEndRendering(_activePrimaryCmd);
-// Offscreen-Targets nur dann direkt wieder in ShaderReadOnlyOptimal überführen,
-// wenn sie auch tatsächlich mit SampledBit erstellt wurden
+// Offscreen-Targets nur dann direkt wieder in ShaderReadOnlyOptimal Ã¼berfÃ¼hren,
+// wenn sie auch tatsÃ¤chlich mit SampledBit erstellt wurden
         if (!_isSwapChainPass)
         {
             if (_activeOffscreenColor is { CanSample: true })

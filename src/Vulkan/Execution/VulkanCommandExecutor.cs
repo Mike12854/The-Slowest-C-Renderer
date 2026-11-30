@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using API.Commands.Components;
 using API.Commands.Enums;
@@ -10,7 +12,7 @@ using Buffer = Silk.NET.Vulkan.Buffer;
 namespace Vulkan.Execution;
 
 /// <summary>
-/// Übersetzt einen vorsortierten <see cref="StRenderCommand"/>-Slice direkt per Pointer-Iteration
+/// Ãœbersetzt einen vorsortierten <see cref="StRenderCommand"/>-Slice direkt per Pointer-Iteration
 /// in native Vulkan-1.3-Befehle auf einem Secondary-<see cref="CommandBuffer"/>.
 /// Nutzt Lazy-Descriptor-Flushing (<c>descriptorsDirty</c>), sodass DescriptorSets erst unmittelbar
 /// vor einem Draw-Call gebunden werden, wenn alle Slots (CBV, SRV, Texturen) gesetzt sind.

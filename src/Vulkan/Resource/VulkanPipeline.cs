@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Concurrent;
 using API.Commands.Enums;
@@ -19,7 +21,7 @@ namespace Vulkan.Resource;
 /// FNV-1a-gehashten <see cref="DescriptorSet"/>-Cache.
 /// Binding-Konvention in Set 0 (HLSL/DXC-kompatibel):
 /// <c>[0..CB-1]</c> UniformBuffer -> <c>[CB..CB+SB-1]</c> StorageBuffer -> paarweise <c>SampledImage</c> + <c>Sampler</c>.
-/// Verwendet standardmäßig Reversed-Z (<see cref="CompareOp.Greater"/>) und <see cref="FrontFace.Clockwise"/>.
+/// Verwendet standardmÃ¤ÃŸig Reversed-Z (<see cref="CompareOp.Greater"/>) und <see cref="FrontFace.Clockwise"/>.
 /// </summary>
 internal sealed unsafe class VulkanPipeline : IDisposable
 {
@@ -33,7 +35,7 @@ internal sealed unsafe class VulkanPipeline : IDisposable
     /// <summary>Natives <see cref="PipelineLayout"/> (inkl. DescriptorSet-Layout und PushConstant-Range).</summary>
     public PipelineLayout Layout { get; private set; }
 
-    /// <summary>Natives <see cref="DescriptorSetLayout"/> für Set 0.</summary>
+    /// <summary>Natives <see cref="DescriptorSetLayout"/> fÃ¼r Set 0.</summary>
     public DescriptorSetLayout SetLayout { get; private set; }
 
     private DescriptorPool _descriptorPool;
@@ -384,8 +386,8 @@ internal sealed unsafe class VulkanPipeline : IDisposable
     }
 
     /// 
-    /// Liefert ein gecachtes  für die exakte Kombination aus Constant-Buffern,
-    /// Structured-Buffern und Texturen zurück (lock-freier Fastpath) oder allokiert und beschreibt es
+    /// Liefert ein gecachtes  fÃ¼r die exakte Kombination aus Constant-Buffern,
+    /// Structured-Buffern und Texturen zurÃ¼ck (lock-freier Fastpath) oder allokiert und beschreibt es
     /// thread-sicher bei einem Cache-Miss.
     /// 
     public DescriptorSet GetOrCreateDescriptorSet(
@@ -490,7 +492,7 @@ internal sealed unsafe class VulkanPipeline : IDisposable
         }
     }
 
-// 64-Bit FNV-1a Hash über die aktiven nativen Vulkan-Handles der gebundenen Ressourcen
+// 64-Bit FNV-1a Hash Ã¼ber die aktiven nativen Vulkan-Handles der gebundenen Ressourcen
     private static ulong ComputeBindingHash(
         ReadOnlySpan<VulkanBuffer?> cbuffers,
         ReadOnlySpan<VulkanBuffer?> sbuffers,
@@ -506,7 +508,7 @@ internal sealed unsafe class VulkanPipeline : IDisposable
         return hash;
     }
 
-    /// Zerstört Pipeline, PipelineLayout, DescriptorPool und DescriptorSetLayout deterministisch.
+    /// ZerstÃ¶rt Pipeline, PipelineLayout, DescriptorPool und DescriptorSetLayout deterministisch.
     public void Dispose()
     {
         if (_context.Device.Handle == 0) return;

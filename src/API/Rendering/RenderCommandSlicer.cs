@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using API.Commands.Components;
 using API.Commands.Enums;
@@ -6,19 +8,19 @@ namespace API.Rendering;
 
 /// <summary>
 /// Zerlegt einen vorsortierten Command-Stream allokationsfrei (<c>Span</c>-basiert) in
-/// unabhängige Worker-Slices für paralleles Command-Buffer-Recording.
+/// unabhÃ¤ngige Worker-Slices fÃ¼r paralleles Command-Buffer-Recording.
 /// </summary>
 public static class RenderCommandSlicer
 {
     /// <summary>
-    /// Berechnet sichere Start- und End-Indizes für <paramref name="requestedWorkers"/> Threads,
+    /// Berechnet sichere Start- und End-Indizes fÃ¼r <paramref name="requestedWorkers"/> Threads,
     /// sodass niemals zwischen State-Setups (<c>SetPipeline</c>, <c>SetPushConstants</c> etc.)
-    /// und dem dazugehörigen Draw-Call geschnitten wird.
+    /// und dem dazugehÃ¶rigen Draw-Call geschnitten wird.
     /// </summary>
     /// <param name="sortedCommands">Der nach <see cref="StRenderCommand.SortKey"/> sortierte Command-Stream.</param>
-    /// <param name="requestedWorkers">Gewünschte Anzahl paralleler Worker-Threads.</param>
-    /// <param name="outSlices">Stack-allokierter Ziel-Span für die berechneten <c>(Start, Length)</c>-Bereiche.</param>
-    /// <returns>Die tatsächlich erzeugte Anzahl an Worker-Slices (kann bei kleinen Streams kleiner als <paramref name="requestedWorkers"/> sein).</returns>
+    /// <param name="requestedWorkers">GewÃ¼nschte Anzahl paralleler Worker-Threads.</param>
+    /// <param name="outSlices">Stack-allokierter Ziel-Span fÃ¼r die berechneten <c>(Start, Length)</c>-Bereiche.</param>
+    /// <returns>Die tatsÃ¤chlich erzeugte Anzahl an Worker-Slices (kann bei kleinen Streams kleiner als <paramref name="requestedWorkers"/> sein).</returns>
     public static int ComputeWorkerSlices(
         ReadOnlySpan<StRenderCommand> sortedCommands,
         int requestedWorkers,
@@ -39,7 +41,7 @@ public static class RenderCommandSlicer
                 ? sortedCommands.Length
                 : Math.Min(sortedCommands.Length, currentStart + approxChunkSize);
 
-            // Bis zum nächsten Draw-Befehl vorrücken, damit kein Draw-Call von seinen State-Setups getrennt wird
+            // Bis zum nÃ¤chsten Draw-Befehl vorrÃ¼cken, damit kein Draw-Call von seinen State-Setups getrennt wird
             while (end < sortedCommands.Length && !IsDrawCommand(sortedCommands[end - 1].Type))
             {
                 end++;

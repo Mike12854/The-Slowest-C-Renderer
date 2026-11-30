@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using Silk.NET.Vulkan;
 using Vulkan.Core;
@@ -6,16 +8,16 @@ namespace Vulkan.Shaders;
 
 /// <summary>
 /// Kapselt das gepaarte Vertex- und Fragment-<see cref="ShaderModule"/> sowie deren Einstiegspunkte
-/// und SPIR-V-Bytecode für die Verwendung in einer <see cref="Vulkan.Resource.VulkanPipeline"/>.
+/// und SPIR-V-Bytecode fÃ¼r die Verwendung in einer <see cref="Vulkan.Resource.VulkanPipeline"/>.
 /// </summary>
 internal sealed unsafe class VulkanShaderModule : IDisposable
 {
     private readonly VulkanContext _context;
 
-    /// <summary>Natives Vulkan-<see cref="ShaderModule"/> für die Vertex-Stage.</summary>
+    /// <summary>Natives Vulkan-<see cref="ShaderModule"/> fÃ¼r die Vertex-Stage.</summary>
     public ShaderModule VertexModule { get; private set; }
 
-    /// <summary>Natives Vulkan-<see cref="ShaderModule"/> für die Fragment-/Pixel-Stage.</summary>
+    /// <summary>Natives Vulkan-<see cref="ShaderModule"/> fÃ¼r die Fragment-/Pixel-Stage.</summary>
     public ShaderModule FragmentModule { get; private set; }
 
     /// <summary>Name der Einstiegsfunktion im Vertex-Shader (z. B. <c>"VSMain"</c> oder <c>"main"</c>).</summary>
@@ -36,7 +38,7 @@ internal sealed unsafe class VulkanShaderModule : IDisposable
     }
 
     /// <summary>
-    /// Erstellt die nativen Vertex- und Fragment-<see cref="ShaderModule"/>-Handles aus gültigem SPIR-V-Bytecode.
+    /// Erstellt die nativen Vertex- und Fragment-<see cref="ShaderModule"/>-Handles aus gÃ¼ltigem SPIR-V-Bytecode.
     /// </summary>
     public void Initialize(
         byte[] vertexSpirv,
@@ -56,7 +58,7 @@ internal sealed unsafe class VulkanShaderModule : IDisposable
     private ShaderModule CreateModule(ReadOnlySpan<byte> spirvCode)
     {
         if (spirvCode.IsEmpty || (spirvCode.Length % 4) != 0)
-            throw new ArgumentException("Ungültiger SPIR-V Bytecode (muss durch 4 teilbar sein).");
+            throw new ArgumentException("UngÃ¼ltiger SPIR-V Bytecode (muss durch 4 teilbar sein).");
 
         fixed (byte* pCode = spirvCode)
         {
@@ -74,7 +76,7 @@ internal sealed unsafe class VulkanShaderModule : IDisposable
         }
     }
 
-    /// <summary>Zerstört beide nativen <see cref="ShaderModule"/>-Handles deterministisch.</summary>
+    /// <summary>ZerstÃ¶rt beide nativen <see cref="ShaderModule"/>-Handles deterministisch.</summary>
     public void Dispose()
     {
         if (_context.Device.Handle == 0)

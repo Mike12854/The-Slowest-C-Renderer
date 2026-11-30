@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Collections.Generic;
 using Silk.NET.Vulkan;
@@ -6,19 +8,19 @@ namespace Vulkan.Core;
 
 /// <summary>
 /// Verwaltet lock-free getrennte Vulkan-<see cref="CommandPool"/>- und <see cref="CommandBuffer"/>-Instanzen
-/// für den Primary-Thread (Barriers, <c>CmdBeginRendering</c>/<c>CmdEndRendering</c>) sowie für bis zu
-/// <see cref="MaxWorkers"/> parallele Worker-Threads über alle <see cref="FramesInFlight"/> hinweg.
-/// Unterstützt beliebig viele Render-Passes pro Frame via Dynamic-Rendering-Inheritance.
+/// fÃ¼r den Primary-Thread (Barriers, <c>CmdBeginRendering</c>/<c>CmdEndRendering</c>) sowie fÃ¼r bis zu
+/// <see cref="MaxWorkers"/> parallele Worker-Threads Ã¼ber alle <see cref="FramesInFlight"/> hinweg.
+/// UnterstÃ¼tzt beliebig viele Render-Passes pro Frame via Dynamic-Rendering-Inheritance.
 /// </summary>
 public sealed unsafe class WorkerCommandPool : IDisposable
 {
     private readonly VulkanContext _context;
 
-    // Primary CommandBuffers (1 pro Frame-In-Flight für Barriers & Begin/EndRendering)
+    // Primary CommandBuffers (1 pro Frame-In-Flight fÃ¼r Barriers & Begin/EndRendering)
     private CommandPool[] _primaryPools = null!;
     private CommandBuffer[] _primaryBuffers = null!;
 
-    // Secondary CommandBuffers: Pro [Frame, Worker] eine wachsende Liste für beliebig viele Passes pro Frame
+    // Secondary CommandBuffers: Pro [Frame, Worker] eine wachsende Liste fÃ¼r beliebig viele Passes pro Frame
     private CommandPool[,] _workerPools = null!;
     private List<CommandBuffer>[,] _workerPassBuffers = null!;
     private int[] _currentPassIndex = null!;
@@ -29,7 +31,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
     /// <summary>Anzahl der gleichzeitig in Bearbeitung befindlichen Frames (Ring-Slot-Anzahl).</summary>
     public int FramesInFlight { get; private set; }
 
-    /// <summary>Anzahl der aktuell für das Recording freigeschalteten Worker-Threads.</summary>
+    /// <summary>Anzahl der aktuell fÃ¼r das Recording freigeschalteten Worker-Threads.</summary>
     public int ActiveWorkerCount { get; private set; }
 
     public WorkerCommandPool(VulkanContext context)
@@ -39,7 +41,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
 
     /// <summary>
     /// Erstellt alle Primary- und Secondary-<see cref="CommandPool"/>-Instanzen (mit <see cref="CommandPoolCreateFlags.TransientBit"/>)
-    /// für <paramref name="maxWorkers"/> Threads und <paramref name="framesInFlight"/> Frame-Slots.
+    /// fÃ¼r <paramref name="maxWorkers"/> Threads und <paramref name="framesInFlight"/> Frame-Slots.
     /// </summary>
     public void Initialize(int maxWorkers, int framesInFlight)
     {
@@ -65,7 +67,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
 
         for (int frame = 0; frame < FramesInFlight; frame++)
         {
-            // 1. Primary Pool & Buffer für den Frame-Rahmen
+            // 1. Primary Pool & Buffer fÃ¼r den Frame-Rahmen
             vk.CreateCommandPool(device, &poolInfo, null, out _primaryPools[frame]);
             var primaryAlloc = new CommandBufferAllocateInfo
             {
@@ -76,7 +78,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
             };
             vk.AllocateCommandBuffers(device, &primaryAlloc, out _primaryBuffers[frame]);
 
-            // 2. Secondary Pools & Initial-Buffer für Pass 0 anlegen
+            // 2. Secondary Pools & Initial-Buffer fÃ¼r Pass 0 anlegen
             for (int worker = 0; worker < MaxWorkers; worker++)
             {
                 vk.CreateCommandPool(device, &poolInfo, null, out _workerPools[frame, worker]);
@@ -108,7 +110,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
 
     /// <summary>
     /// Bereitet alle aktiven Secondary CommandBuffers mit Vulkan 1.3 <see cref="CommandBufferInheritanceRenderingInfo"/>
-    /// für den nächsten RenderPass vor (kann beliebig oft pro Frame für Offscreen- und SwapChain-Passes aufgerufen werden).
+    /// fÃ¼r den nÃ¤chsten RenderPass vor (kann beliebig oft pro Frame fÃ¼r Offscreen- und SwapChain-Passes aufgerufen werden).
     /// </summary>
     public void PrepareSecondaryBuffersForPass(int frameIndex, Format colorFormat, Format depthFormat)
     {
@@ -152,8 +154,8 @@ public sealed unsafe class WorkerCommandPool : IDisposable
     }
 
     /// <summary>
-    /// Schließt alle aktiven Secondary CommandBuffers des aktuellen RenderPasses, schreibt sie in <paramref name="outBuffers"/>
-    /// und erhöht den internen Pass-Index für den nächsten Pass desselben Frames.
+    /// SchlieÃŸt alle aktiven Secondary CommandBuffers des aktuellen RenderPasses, schreibt sie in <paramref name="outBuffers"/>
+    /// und erhÃ¶ht den internen Pass-Index fÃ¼r den nÃ¤chsten Pass desselben Frames.
     /// </summary>
     public void EndSecondaryBuffersForPass(int frameIndex, Span<CommandBuffer> outBuffers)
     {
@@ -167,13 +169,13 @@ public sealed unsafe class WorkerCommandPool : IDisposable
             outBuffers[w] = secCmd;
         }
 
-        // Nächster RenderPass im selben Frame bekommt einen unbenutzten Satz Secondary CommandBuffers!
+        // NÃ¤chster RenderPass im selben Frame bekommt einen unbenutzten Satz Secondary CommandBuffers!
         _currentPassIndex[frameIndex]++;
     }
 
     /// <summary>
-    /// Setzt den Primary-Pool sowie sämtliche Worker-Pools des <paramref name="frameIndex"/>-Slots in einem Rutsch zurück
-    /// (<c>vkResetCommandPool</c> – deutlich schneller als Einzel-Resets) und startet den Primary CommandBuffer.
+    /// Setzt den Primary-Pool sowie sÃ¤mtliche Worker-Pools des <paramref name="frameIndex"/>-Slots in einem Rutsch zurÃ¼ck
+    /// (<c>vkResetCommandPool</c> â€“ deutlich schneller als Einzel-Resets) und startet den Primary CommandBuffer.
     /// </summary>
     public CommandBuffer ResetAndBeginFrame(int frameIndex, Format colorAttachmentFormat)
     {
@@ -182,7 +184,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
 
         _currentPassIndex[frameIndex] = 0;
 
-        // 1. Primary CommandBuffer zurücksetzen und starten
+        // 1. Primary CommandBuffer zurÃ¼cksetzen und starten
         vk.ResetCommandPool(device, _primaryPools[frameIndex], CommandPoolResetFlags.None);
         var primaryBegin = new CommandBufferBeginInfo
         {
@@ -191,7 +193,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
         };
         vk.BeginCommandBuffer(_primaryBuffers[frameIndex], &primaryBegin);
 
-        // 2. Gesamte Worker-Pools für diesen Frame auf einen Schlag zurücksetzen (schneller als Einzel-Resets!)
+        // 2. Gesamte Worker-Pools fÃ¼r diesen Frame auf einen Schlag zurÃ¼cksetzen (schneller als Einzel-Resets!)
         for (int worker = 0; worker < MaxWorkers; worker++)
         {
             vk.ResetCommandPool(device, _workerPools[frameIndex, worker], CommandPoolResetFlags.None);
@@ -200,8 +202,8 @@ public sealed unsafe class WorkerCommandPool : IDisposable
     }
 
     /// <summary>
-    /// Gibt den aktuellen Secondary CommandBuffer für <paramref name="workerIndex"/> im laufenden RenderPass zurück.
-    /// Kann von jedem Worker-Thread völlig lock-free aufgerufen werden.
+    /// Gibt den aktuellen Secondary CommandBuffer fÃ¼r <paramref name="workerIndex"/> im laufenden RenderPass zurÃ¼ck.
+    /// Kann von jedem Worker-Thread vÃ¶llig lock-free aufgerufen werden.
     /// </summary>
     public CommandBuffer GetWorkerSecondaryBuffer(int frameIndex, int workerIndex)
     {
@@ -212,7 +214,7 @@ public sealed unsafe class WorkerCommandPool : IDisposable
         return _workerPassBuffers[frameIndex, workerIndex][passIdx];
     }
 
-    /// <summary>Zerstört alle Primary- und Worker-<see cref="CommandPool"/>-Instanzen (gibt alle zugehörigen Buffer automatisch mit frei).</summary>
+    /// <summary>ZerstÃ¶rt alle Primary- und Worker-<see cref="CommandPool"/>-Instanzen (gibt alle zugehÃ¶rigen Buffer automatisch mit frei).</summary>
     public void Dispose()
     {
         if (_primaryPools == null || _context.Device.Handle == 0)

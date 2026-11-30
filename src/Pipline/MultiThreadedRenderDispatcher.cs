@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Threading;
 using API.Commands.Components;
@@ -10,7 +12,7 @@ namespace Pipline;
 
 /// <summary>
 /// Koordiniert die globale Sortierung (<see cref="FrameOptimizer.SortByState"/>) sowie die
-/// parallele, lock-free Slice-Optimierung und Command-Buffer-Aufzeichnung über mehrere Worker-Threads.
+/// parallele, lock-free Slice-Optimierung und Command-Buffer-Aufzeichnung Ã¼ber mehrere Worker-Threads.
 /// Jeder Worker nutzt dabei eine eigene <see cref="ThreadLocal{T}"/>-Instanz von <see cref="FrameOptimizer"/>
 /// ohne Speicher- oder Thread-Konflikte.
 /// </summary>
@@ -20,8 +22,8 @@ public sealed class MultiThreadedRenderDispatcher : IDisposable
 
     /// <summary>
     /// Sortiert <paramref name="commands"/> global nach <see cref="StRenderCommand.SortKey"/>, teilt den Stream
-    /// an sicheren Draw-Call-Grenzen in Worker-Slices auf und lässt jeden Worker seinen eigenen Slice
-    /// unabhängig deduplizieren und aufzeichnen.
+    /// an sicheren Draw-Call-Grenzen in Worker-Slices auf und lÃ¤sst jeden Worker seinen eigenen Slice
+    /// unabhÃ¤ngig deduplizieren und aufzeichnen.
     /// </summary>
     /// <param name="device">Das aktive Render-Device.</param>
     /// <param name="commands">Der rohe, unsortierte Command-Stream des aktuellen Render-Passes.</param>
@@ -37,7 +39,7 @@ public sealed class MultiThreadedRenderDispatcher : IDisposable
         int requestedWorkers = threadDispatcher?.ThreadCount ?? 1;
         int maxWorkers = Math.Min(requestedWorkers, (int)device.MaxWorkerThreads);
 
-        // Single-Threaded-Fastpath für kleine Szenen (vermeidet Thread-Sync-Overhead)
+        // Single-Threaded-Fastpath fÃ¼r kleine Szenen (vermeidet Thread-Sync-Overhead)
         if (maxWorkers <= 1 || commands.Length < 64)
         {
             int count = _threadOptimizers.Value!.Optimize(commands);
@@ -68,7 +70,7 @@ public sealed class MultiThreadedRenderDispatcher : IDisposable
                 var (start, length) = slicePtr[workerIndex];
                 var workerSpan = new Span<StRenderCommand>(cmdPtr + start, length);
 
-                // Jeder Thread dedupliziert NUR seinen eigenen Slice (behält seinen initialen Pipeline/Texture-State!)
+                // Jeder Thread dedupliziert NUR seinen eigenen Slice (behÃ¤lt seinen initialen Pipeline/Texture-State!)
                 int optimizedLength = _threadOptimizers.Value!.Optimize(workerSpan);
                 device.ExecuteCommandSlice((uint)workerIndex, workerSpan.Slice(0, optimizedLength));
             });

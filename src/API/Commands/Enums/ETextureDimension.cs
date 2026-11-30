@@ -1,7 +1,9 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 namespace API.Commands.Enums;
 
 /// <summary>
-/// Definiert die Dimensionalität und den Typ einer GPU-Textur-Ressource.
+/// Definiert die DimensionalitÃ¤t und den Typ einer GPU-Textur-Ressource.
 /// </summary>
 public enum ETextureDimension : byte
 {

@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using System.Runtime.CompilerServices;
 using API.Descriptors.Components;
@@ -9,8 +11,8 @@ namespace Vulkan.Resource;
 
 /// <summary>
 /// Kapselt einen nativen Vulkan-Buffer (<see cref="Silk.NET.Vulkan.Buffer"/> + <see cref="DeviceMemory"/>).
-/// Verwendet für dynamische Buffer (<c>IsDynamic = true</c>) ein persistent gemapptes Per-Frame-in-Flight
-/// Ring-Buffering (lock-free CPU-Writes via <see cref="Unsafe.CopyBlock"/>) und für statische Buffer
+/// Verwendet fÃ¼r dynamische Buffer (<c>IsDynamic = true</c>) ein persistent gemapptes Per-Frame-in-Flight
+/// Ring-Buffering (lock-free CPU-Writes via <see cref="Unsafe.CopyBlock"/>) und fÃ¼r statische Buffer
 /// (<c>IsDynamic = false</c>) schnelles <c>DEVICE_LOCAL</c>-VRAM inklusive Staging-Buffer-Upload.
 /// </summary>
 internal sealed unsafe class VulkanBuffer : IDisposable
@@ -23,10 +25,10 @@ internal sealed unsafe class VulkanBuffer : IDisposable
     private void*[] _mappedPtrs = [];
     private int _activeFrameSlot;
 
-    /// <summary>Aktives natives Vulkan-Buffer-Handle für den aktuellen Frame-Slot.</summary>
+    /// <summary>Aktives natives Vulkan-Buffer-Handle fÃ¼r den aktuellen Frame-Slot.</summary>
     public Silk.NET.Vulkan.Buffer Handle => _handles.Length > 0 ? _handles[_activeFrameSlot] : default;
 
-    /// <summary>Allokierte Größe des Buffers in Bytes.</summary>
+    /// <summary>Allokierte GrÃ¶ÃŸe des Buffers in Bytes.</summary>
     public ulong SizeInBytes { get; private set; }
 
     /// <summary><c>true</c>, wenn der Buffer im persistent gemappten Host-Visible-RAM liegt (dynamischer Pfad).</summary>
@@ -38,8 +40,8 @@ internal sealed unsafe class VulkanBuffer : IDisposable
     }
 
     /// <summary>
-    /// Wechselt bei dynamischen Ring-Buffern auf den Speicher-Slot für <paramref name="frameIndex"/>,
-    /// damit CPU-Updates niemals laufende GPU-Reads des vorherigen Frames überschreiben.
+    /// Wechselt bei dynamischen Ring-Buffern auf den Speicher-Slot fÃ¼r <paramref name="frameIndex"/>,
+    /// damit CPU-Updates niemals laufende GPU-Reads des vorherigen Frames Ã¼berschreiben.
     /// </summary>
     public void SetFrameSlot(uint frameIndex)
     {
@@ -48,7 +50,7 @@ internal sealed unsafe class VulkanBuffer : IDisposable
     }
 
     /// <summary>
-    /// Erstellt den/die GPU-Buffer anhand von <paramref name="desc"/> und lädt optional <paramref name="initialData"/> hoch.
+    /// Erstellt den/die GPU-Buffer anhand von <paramref name="desc"/> und lÃ¤dt optional <paramref name="initialData"/> hoch.
     /// </summary>
     public void Initialize(in RStBufferDesc desc, ReadOnlySpan<byte> initialData, CommandPool transferPool, int framesInFlight = 2)
     {
@@ -116,7 +118,7 @@ internal sealed unsafe class VulkanBuffer : IDisposable
             return;
 
         if ((ulong)offsetInBytes + (ulong)data.Length > SizeInBytes)
-            throw new ArgumentOutOfRangeException(nameof(data), "Buffer-Update überschreitet Buffer-Größe.");
+            throw new ArgumentOutOfRangeException(nameof(data), "Buffer-Update Ã¼berschreitet Buffer-GrÃ¶ÃŸe.");
 
         if (IsHostVisible && _mappedPtrs[_activeFrameSlot] != null)
         {
@@ -221,7 +223,7 @@ internal sealed unsafe class VulkanBuffer : IDisposable
         vk.BindBufferMemory(device, buffer, memory, 0);
     }
 
-    /// <summary>Hebt alle Speicher-Mappings auf und gibt sämtliche Vulkan-Buffer sowie deren <see cref="DeviceMemory"/> frei.</summary>
+    /// <summary>Hebt alle Speicher-Mappings auf und gibt sÃ¤mtliche Vulkan-Buffer sowie deren <see cref="DeviceMemory"/> frei.</summary>
     public void Dispose()
     {
         if (_context.Device.Handle == 0)

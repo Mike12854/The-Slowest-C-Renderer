@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using API.Commands.Enums;
 using API.Descriptors.Components;
@@ -10,8 +12,8 @@ namespace Vulkan.Resource;
 /// <summary>
 /// Kapselt eine native Vulkan-2D-Textur (<see cref="Silk.NET.Vulkan.Image"/>, <see cref="DeviceMemory"/>,
 /// <see cref="ImageView"/> und <see cref="Silk.NET.Vulkan.Sampler"/>) inklusive automatischem
-/// <see cref="CurrentLayout"/>-Tracking für Vulkan 1.3 <c>Synchronization2</c>-Barriers
-/// sowie Staging-Buffer-Upload für initiale Pixeldaten.
+/// <see cref="CurrentLayout"/>-Tracking fÃ¼r Vulkan 1.3 <c>Synchronization2</c>-Barriers
+/// sowie Staging-Buffer-Upload fÃ¼r initiale Pixeldaten.
 /// </summary>
 internal sealed unsafe class VulkanTexture : IDisposable
 {
@@ -20,19 +22,19 @@ internal sealed unsafe class VulkanTexture : IDisposable
     /// <summary>Natives Vulkan-<see cref="Silk.NET.Vulkan.Image"/>-Handle (<c>DEVICE_LOCAL</c>).</summary>
     public Image Image { get; private set; }
 
-    /// <summary>Zugehöriger VRAM-Speicherblock der Textur.</summary>
+    /// <summary>ZugehÃ¶riger VRAM-Speicherblock der Textur.</summary>
     public DeviceMemory Memory { get; private set; }
 
-    /// <summary>Natives <see cref="ImageView"/> für Shader-Sampling oder RenderPass-Attachments.</summary>
+    /// <summary>Natives <see cref="ImageView"/> fÃ¼r Shader-Sampling oder RenderPass-Attachments.</summary>
     public ImageView View { get; private set; }
 
-    /// <summary>Zugehöriger Vulkan-<see cref="Silk.NET.Vulkan.Sampler"/>.</summary>
+    /// <summary>ZugehÃ¶riger Vulkan-<see cref="Silk.NET.Vulkan.Sampler"/>.</summary>
     public Sampler Sampler { get; private set; }
 
     /// <summary>Natives Vulkan-<see cref="Format"/> der Textur.</summary>
     public Format VkFormat { get; private set; }
 
-    /// <summary>Auflösung der Textur in Pixeln.</summary>
+    /// <summary>AuflÃ¶sung der Textur in Pixeln.</summary>
     public Extent2D Extent { get; private set; }
 
     /// <summary>Aktuell getracktes <see cref="ImageLayout"/> (verhindert redundante Layout-Barriers).</summary>
@@ -51,7 +53,7 @@ internal sealed unsafe class VulkanTexture : IDisposable
 
     /// <summary>
     /// Erstellt Image, VRAM-Allokation, ImageView sowie Sampler anhand von <paramref name="desc"/>
-    /// und lädt optional <paramref name="initialData"/> per Staging-Buffer in das <c>DEVICE_LOCAL</c>-Image hoch.
+    /// und lÃ¤dt optional <paramref name="initialData"/> per Staging-Buffer in das <c>DEVICE_LOCAL</c>-Image hoch.
     /// </summary>
     public void Initialize(in RStTextureDesc desc, ReadOnlySpan<byte> initialData, CommandPool transferPool)
     {
@@ -146,7 +148,7 @@ internal sealed unsafe class VulkanTexture : IDisposable
     }
 
     /// <summary>
-    /// Überführt die Textur per Vulkan 1.3 <c>CmdPipelineBarrier2</c> in <paramref name="newLayout"/>,
+    /// ÃœberfÃ¼hrt die Textur per Vulkan 1.3 <c>CmdPipelineBarrier2</c> in <paramref name="newLayout"/>,
     /// sofern sie sich nicht bereits in diesem Layout befindet, und aktualisiert <see cref="CurrentLayout"/>.
     /// </summary>
     public void TransitionLayout(CommandBuffer cmd, ImageLayout newLayout)

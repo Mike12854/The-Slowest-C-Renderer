@@ -1,19 +1,21 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System;
 using Silk.NET.Vulkan;
 
 namespace Vulkan.Core;
 
 /// <summary>
-/// Hilfsklasse für GPU-Speicherabfragen und Memory-Type-Resolution auf dem ausgewählten <see cref="PhysicalDevice"/>.
-/// (Hinweis: Identische Logik existiert auch direkt auf <see cref="VulkanContext.FindMemoryType"/> –
-/// falls du irgendwann aufräumst, kannst du eins von beiden einsparen.)
+/// Hilfsklasse fÃ¼r GPU-Speicherabfragen und Memory-Type-Resolution auf dem ausgewÃ¤hlten <see cref="PhysicalDevice"/>.
+/// (Hinweis: Identische Logik existiert auch direkt auf <see cref="VulkanContext.FindMemoryType"/> â€“
+/// falls du irgendwann aufrÃ¤umst, kannst du eins von beiden einsparen.)
 /// </summary>
 internal static class VulkanMemoryHelper
 {
     /// <summary>
     /// Ermittelt den ersten kompatiblen Vulkan-MemoryType-Index anhand der vom Treiber gelieferten
-    /// <paramref name="typeFilter"/>-Bitmaske und den gewünschten <paramref name="properties"/>
-    /// (z. B. <c>DeviceLocalBit</c> für schnelles VRAM oder <c>HostVisibleBit | HostCoherentBit</c> für CPU-Uploads).
+    /// <paramref name="typeFilter"/>-Bitmaske und den gewÃ¼nschten <paramref name="properties"/>
+    /// (z. B. <c>DeviceLocalBit</c> fÃ¼r schnelles VRAM oder <c>HostVisibleBit | HostCoherentBit</c> fÃ¼r CPU-Uploads).
     /// </summary>
     public static uint FindMemoryType(VulkanContext context, uint typeFilter, MemoryPropertyFlags properties)
     {

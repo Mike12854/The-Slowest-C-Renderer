@@ -1,3 +1,5 @@
+﻿// SPDX-License-Identifier: MPL-2.0
+
 using System.Numerics;
 using System.Runtime.InteropServices;
 using API.Commands.Components;
@@ -13,8 +15,8 @@ namespace Pipline.Features;
 
 /// <summary>
 /// Rendert eine orthografische Reversed-Z Directional-Shadow-Map (<see cref="ETextureFormat.D32_Float"/>)
-/// für instanzierte Geometrie und stellt <see cref="ShadowMap"/> sowie <see cref="LightViewProj"/>
-/// für den Haupt-Render-Pass bereit.
+/// fÃ¼r instanzierte Geometrie und stellt <see cref="ShadowMap"/> sowie <see cref="LightViewProj"/>
+/// fÃ¼r den Haupt-Render-Pass bereit.
 /// </summary>
 public class DirectionalShadowFeature : IRenderFeature
 {
@@ -26,19 +28,19 @@ public class DirectionalShadowFeature : IRenderFeature
 
     private readonly uint _resolution;
 
-    /// <summary>Normalisierte Strahlrichtung des gerichteten Lichts (wird im <c>Execute</c> aus <see cref="RStFrameContext.MainLight"/> übernommen).</summary>
+    /// <summary>Normalisierte Strahlrichtung des gerichteten Lichts (wird im <c>Execute</c> aus <see cref="RStFrameContext.MainLight"/> Ã¼bernommen).</summary>
     public Vector3 LightDirection { get; set; } = Vector3.Normalize(new Vector3(0.55f, 0.40f, -0.73f));
 
     /// <summary>Weltkoordinaten-Zentrum, auf das die orthografische Schatten-Kamera ausgerichtet wird.</summary>
     public Vector3 ShadowCenter { get; set; } = new(70f, 0f, 0f);
 
-    /// <summary>Halbe Kantenlänge (Radius) des orthografischen Schatten-Frustums in Welteinheiten.</summary>
+    /// <summary>Halbe KantenlÃ¤nge (Radius) des orthografischen Schatten-Frustums in Welteinheiten.</summary>
     public float ShadowOrthoRadius { get; set; } = 120.0f;
 
-    /// <summary>Handle der erzeugten <see cref="ETextureFormat.D32_Float"/>-Shadow-Map für das Sampling im Haupt-Shader.</summary>
+    /// <summary>Handle der erzeugten <see cref="ETextureFormat.D32_Float"/>-Shadow-Map fÃ¼r das Sampling im Haupt-Shader.</summary>
     public RStTextureHandle ShadowMap => _shadowMap;
 
-    /// <summary>Kombinierte View-Projection-Matrix der Lichtquelle (Reversed-Z) für den aktuellen Frame.</summary>
+    /// <summary>Kombinierte View-Projection-Matrix der Lichtquelle (Reversed-Z) fÃ¼r den aktuellen Frame.</summary>
     public Matrix4x4 LightViewProj { get; private set; }
 
     [StructLayout(LayoutKind.Sequential)]
@@ -98,7 +100,7 @@ public class DirectionalShadowFeature : IRenderFeature
                                                     """;
 
     /// <summary>
-    /// Erstellt ein neues Directional-Shadow-Feature mit quadratischer Shadow-Map-Auflösung (Standard: 2048 × 2048).
+    /// Erstellt ein neues Directional-Shadow-Feature mit quadratischer Shadow-Map-AuflÃ¶sung (Standard: 2048 Ã— 2048).
     /// </summary>
     public DirectionalShadowFeature(uint resolution = 2048)
     {
@@ -119,7 +121,7 @@ public class DirectionalShadowFeature : IRenderFeature
             FragmentSource: ShadowFragmentShaderHlsl,
             DebugName: "DirectionalShadow_Shader"));
 
-        // VertexLayout passend zu SandboxVertex (44 Bytes Stride, hier wird nur Position at Offset 0 benötigt)
+        // VertexLayout passend zu SandboxVertex (44 Bytes Stride, hier wird nur Position at Offset 0 benÃ¶tigt)
         RStVertexElement[] layout =
         [
             new(0, EVertexFormat.Float3, 0)
