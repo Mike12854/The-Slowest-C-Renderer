@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MPL-2.0
+
 using API.Commands.Enums;
 
 namespace API.Commands.Components;
