@@ -1,4 +1,6 @@
-﻿using System.Buffers;
+// SPDX-License-Identifier: MPL-2.0
+
+using System.Buffers;
 using System.Diagnostics;
 using System.Numerics;
 using System.Runtime.InteropServices;
