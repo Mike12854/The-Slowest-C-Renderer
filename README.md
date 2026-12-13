@@ -11,7 +11,7 @@ Kein aufgeblähter Scene-Graph. Kein integrierter Asset-Loader. Kein GC-Müll im
 Weil Understatement alles ist. Unter der Haube läuft der Hotpath komplett ohne Heap-Allokationen (`Span<T>`, `Unsafe`, Structs), ohne LINQ und ohne Babysitting. Machst du einen Fehler, schmiert die Anwendung sofort und ehrlich ab.
 
 ### Aktuelle Benchmarks (RTX 3090 | Vulkan Multithreaded | 8 Threads)
-* **27.000 Würfel** (30 × 30 × 30 Instanzen): **~3.000 FPS** (0,33 ms)
+* **27.000 Würfel** (30 × 30 × 30 Instanzen): **~750 FPS** (0,33 ms)
 * **300.763 Würfel** (67 × 67 × 67 Instanzen, 3,6 Mio. Dreiecke): **~184 FPS** (5,44 ms – Hardware-Rasterizer-Limit der GPU)
 * **CPU-Last:** **2–4 %** pro Kern
 
