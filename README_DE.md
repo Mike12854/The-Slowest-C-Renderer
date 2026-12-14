@@ -58,9 +58,3 @@ device.EndFrame();
 ## Easter Eggs & Unrat 🗑️
 
 Wer tief genug im Repository gräbt, findet unbenutzte Shader-Dateien aus den ersten Entwicklungstagen sowie liebevoll platzierte Entwickler-Kommentare. Wer zuerst alle findet, darf sich offiziell „Low-Level-Archäologe“ nennen.
-
----
-
-## Status
-
-Gebaut in **5 Tagen** als kompromissloses Fundament für eigene Engines, Tools und Grafik-Experimente.
