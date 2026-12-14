@@ -34,10 +34,23 @@ Weil Understatement alles ist. Unter der Haube läuft der Hotpath komplett ohne 
 
 ---
 
-## Minimal-Beispiel (Konzept)
+## Render Loop Example
 
 ```csharp
-Siehe SampleProjekt. 
+// 1. Compose features in priority order (Core stays completely untouched)
+var featureDevice = new FeatureRenderDevice(vkDevice);
+featureDevice.AddFeature(new DirectionalShadowFeature(2048));
+featureDevice.AddFeature(new FxaaFeature());
+
+// 2. Record & dispatch multithreaded render commands with zero GC allocations
+shadowFeature.Execute(device, in frameContext);
+
+device.BeginRenderPass(scenePass);
+renderDispatcher.Dispatch(device, usedCommands, threadDispatcher);
+device.EndRenderPass();
+
+fxaaFeature.Execute(device, in frameContext);
+device.EndFrame();
 ```
 
 ---
