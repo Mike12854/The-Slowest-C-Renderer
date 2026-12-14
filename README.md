@@ -1,3 +1,5 @@
+[🇬🇧 English](README.md) | [🇩🇪 Deutsch](README_DE.md)
+
 # SlowestRenderer 🐢
 
 An ultra-lean, data-oriented low-level renderer written in modern C# — inspired by the philosophy behind **BepuPhysics**.
